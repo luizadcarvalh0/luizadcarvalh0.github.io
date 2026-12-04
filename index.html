@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maria Luíza Damião Carvalho – Desenvolvedora Back End</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF1F7;--surface:#FFFFFF;--ink:#16203A;--muted:#55607A;--line:#CBD3E3;
+  --accent:#2848D8;--hi:#F4D84A;--hi-ink:#16203A;--key:#2848D8;--str:#0E7A5F;--num:#B4501B;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1524;--surface:#172036;--ink:#E7ECF8;--muted:#9AA6C4;--line:#2A3556;
+    --accent:#8EA2FF;--key:#8EA2FF;--str:#6FD6B2;--num:#F0A978;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1524;--surface:#172036;--ink:#E7ECF8;--muted:#9AA6C4;--line:#2A3556;
+  --accent:#8EA2FF;--key:#8EA2FF;--str:#6FD6B2;--num:#F0A978;color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--hi);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;gap:22px;padding:22px 0;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 0 72px}
+.hero h1{font-size:clamp(2.3rem,5.4vw,3.9rem);font-weight:800;letter-spacing:-.025em}
+.hero p{max-width:34em;color:var(--muted);margin:22px 0 28px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:500;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--hi);color:var(--hi-ink);border-color:var(--hi)}
+
+.resp{background:var(--surface);border:2px solid var(--ink);border-radius:8px;box-shadow:8px 8px 0 var(--hi);min-width:0}
+.resp-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:2px solid var(--ink);font-weight:500}
+.status{background:var(--hi);color:var(--hi-ink);padding:2px 10px;border-radius:4px;font-weight:700}
+.resp pre{margin:0;padding:18px;overflow-x:auto;font:400 .95rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.k{color:var(--key)}.s{color:var(--str)}.n{color:var(--num)}
+
+section{padding:64px 0;border-top:2px solid var(--ink)}
+section>.wrap{display:grid;grid-template-columns:200px 1fr;gap:40px}
+h2{font-size:1.9rem;font-weight:700}
+.body{min-width:0}
+.body p{margin:0 0 1em;max-width:40em}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 32px;margin:0}
+.skills dt{font-weight:500;margin-bottom:6px}
+.skills dd{margin:0;color:var(--muted)}
+
+.proj{padding:26px 0;border-bottom:1px solid var(--line)}
+.proj:first-child{padding-top:0}
+.proj:last-child{border-bottom:0}
+.proj h3{font-size:1.4rem;font-weight:700;margin-bottom:8px}
+.proj p{margin:0 0 10px;max-width:40em}
+.stack{color:var(--muted);font-size:.95rem}
+.links{display:flex;gap:18px;margin-top:10px}
+
+.tl{list-style:none;margin:0;padding:0 0 0 26px;border-left:2px solid var(--ink)}
+.tl li{position:relative;padding-bottom:34px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-34px;top:9px;width:14px;height:14px;background:var(--hi);border:2px solid var(--ink);border-radius:50%}
+.tl h3{font-size:1.2rem;font-weight:700}
+.when{color:var(--muted);font-size:.95rem;margin:2px 0 8px}
+.tl ul{margin:0;padding-left:1.1em;max-width:40em}
+.tl li li{padding:0;margin-bottom:4px}
+.tl li li::before{display:none}
+
+.contact a{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;display:block;margin-bottom:6px;word-break:break-word}
+footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:36px;padding:32px 0 56px}
+  section>.wrap{grid-template-columns:1fr;gap:20px}
+  section{padding:48px 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Principal">
+    <a href="#sobre">Sobre</a><a href="#habilidades">Habilidades</a><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Maria Luíza Damião Carvalho</h1>
+      <p>Desenvolvedora back end em Recife, formada em Ciência da Computação. Trabalho com Java, Spring Boot e AWS, e também tenho base em front end. Gosto de criar soluções seguras, escaláveis e fáceis de manter.</p>
+      <div class="cta">
+        <a class="btn main" href="#projetos">Ver projetos</a>
+        <a class="btn" href="#contato">Entrar em contato</a>
+      </div>
+    </div>
+    <div class="resp" aria-label="Resumo do perfil em formato de resposta de API">
+      <div class="resp-bar"><span>GET /perfil</span><span class="status">200 OK</span></div>
+<pre>{
+  <span class="k">"nome"</span>: <span class="s">"Maria Luíza Carvalho"</span>,
+  <span class="k">"formacao"</span>: <span class="s">"Ciência da Computação"</span>,
+  <span class="k">"foco"</span>: <span class="s">"Back end"</span>,
+  <span class="k">"stack"</span>: [<span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>],
+  <span class="k">"cloud"</span>: <span class="s">"AWS"</span>,
+  <span class="k">"empresa"</span>: <span class="s">"Compass.UOL"</span>,
+  <span class="k">"cidade"</span>: <span class="s">"Recife, PE"</span>,
+  <span class="k">"aberta_a_oportunidades"</span>: <span class="n">true</span>
+}</pre>
+    </div>
+  </header>
+</div>
+
+<section id="sobre">
+  <div class="wrap">
+    <h2>Sobre</h2>
+    <div class="body">
+      <p>Sou desenvolvedora back end e concluoi a graduação em Ciência da Computação em dezembro de 2026. Participei de dois ciclos na Compass.UOL: um programa de bolsas em desenvolvimento back end com Java, Spring Boot e AWS, e depois um trainee em back end e QA.</p>
+      <p>Busco aplicar meus conhecimentos em Java, Spring Boot, front end e metodologias ágeis para entregar soluções eficientes, seguras e escaláveis, trabalhando em equipe e melhorando continuamente.</p>
+    </div>
+  </div>
+</section>
+
+<section id="habilidades">
+  <div class="wrap">
+    <h2>Habilidades</h2>
+    <dl class="skills body">
+      <div><dt>Linguagens</dt><dd>Java, SQL, JavaScript</dd></div>
+      <div><dt>Back end</dt><dd>Spring Boot, APIs REST, microsserviços e mensageria</dd></div>
+      <div><dt>Bancos de dados</dt><dd>MySQL</dd></div>
+      <div><dt>Nuvem</dt><dd>AWS, com Amazon S3 e CloudFront</dd></div>
+      <div><dt>Front end</dt><dd>HTML, CSS, JavaScript</dd></div>
+      <div><dt>Qualidade e processo</dt><dd>Testes funcionais e de regressão, Git e GitHub, metodologias ágeis</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <h2>Projetos</h2>
+    <div class="body">
+      <article class="proj">
+        <h3>Sistema de Recompensas</h3>
+        <p>Microsserviços para um programa de recompensas do Banco Americano: cada compra no cartão de crédito gera pontos proporcionais ao valor gasto.</p>
+        <div class="stack">Arquitetura de microsserviços</div>
+      </article>
+      <article class="proj">
+        <h3>Sistema de Estacionamento</h3>
+        <p>Aplicação em Java que pratica programação orientada a objetos e conceitos de back end. Tem cadastro de veículos, controle de entrada e saída, cálculo automático de tarifas conforme as regras de negócio e histórico de movimentações.</p>
+        <div class="stack">Java, programação orientada a objetos</div>
+      </article>
+      <article class="proj">
+        <h3>Roda Gigante</h3>
+        <p>Programa que mostra o status da roda gigante com cada criança no seu assento e “empty” nas gôndolas livres. Crianças menores de 12 anos precisam estar com um adulto.</p>
+        <div class="stack">Java</div>
+      </article>
+      <article class="proj">
+        <h3>Árvore genealógica</h3>
+        <p>Programa que imprime a árvore genealógica de uma pessoa em estrutura hierárquica, com cônjuges e filhos.</p>
+        <div class="stack">Java</div>
+      </article>
+      <article class="proj">
+        <h3>Meu Perfil</h3>
+        <p>Página web de apresentação profissional, com links para LinkedIn e GitHub e foco nas tecnologias que domino.</p>
+        <div class="stack">HTML, CSS, JavaScript</div>
+      </article>
+      <div class="links"><a href="https://github.com/luizadcarvalh0">Ver todos os repositórios no GitHub</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <h2>Experiência</h2>
+    <div class="body">
+      <ol class="tl">
+        <li>
+          <h3>Trainee em Desenvolvimento Back End e QA, Compass.UOL</h3>
+          <div class="when">Abril de 2025 a outubro de 2025</div>
+          <ul>
+            <li>Executei testes funcionais e de regressão em aplicações web.</li>
+            <li>Ajudei a identificar, documentar e acompanhar bugs.</li>
+            <li>Colaborei no desenvolvimento de soluções web com Java e Spring Boot.</li>
+            <li>Participei de reuniões de alinhamento técnico e de rituais ágeis.</li>
+            <li>Contribuí com melhorias e ajustes em funcionalidades existentes.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Programa de bolsas em Desenvolvimento Back End (Java, Spring Boot e AWS), Compass.UOL</h3>
+          <div class="when">Abril de 2024 a setembro de 2024</div>
+          <ul>
+            <li>Programa intensivo de formação prática em desenvolvimento back end.</li>
+            <li>Desenvolvi APIs com Java e Spring Boot.</li>
+            <li>Usei práticas de arquitetura de microsserviços e integração com a nuvem AWS.</li>
+            <li>Versionei código com Git e GitHub e apliquei boas práticas de desenvolvimento e testes.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="formacao">
+  <div class="wrap">
+    <h2>Formação</h2>
+    <div class="body">
+      <p><strong>Graduação em Ciência da Computação</strong><br>Universidade Maurício de Nassau, conclusão em dezembro de 2026</p>
+      <p><strong>Cursos e certificações</strong></p>
+      <ul>
+        <li>Fundamentos da programação web, HTML, CSS, JavaScript, Git e GitHub (Rocketseat)</li>
+        <li>Java completo + Spring Boot (Udemy)</li>
+        <li>API REST e Spring Boot (Udemy)</li>
+        <li>Microservices e mensageria com Spring Boot (Udemy)</li>
+        <li>SQL e MySQL (Udemy)</li>
+        <li>Git e GitHub (Udemy)</li>
+        <li>Amazon S3, CloudFront CDN e Snowball (Udemy)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <h2>Contato</h2>
+    <div class="body contact">
+      <p>Estou aberta a conversar sobre vagas e projetos.</p>
+      <a href="mailto:luizadamiao16@gmail.com">luizadamiao16@gmail.com</a>
+      <a href="https://github.com/luizadcarvalh0">github.com/luizadcarvalh0</a>
+      <a href="https://www.linkedin.com/in/maria-luizacarvalho">linkedin.com/in/maria-luizacarvalho</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><footer>© 2026 Maria Luíza Damião Carvalho</footer></div>
+</body>
+</html>
